@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lotto 6/49 by the numbers</title>
+<meta name="claude:search" content="A visual dashboard that tests twelve number-picking strategies against 4,480 Lotto 6/49 draws from 1982 to 2026 and finds that none beats random luck. Bright white page with glossy lotto-ball graphics in blue, gold and red, a Toronto skyline, a gallery of strategy cards with small charts, randomness checks and the jackpot odds. Also called a lottery statistics dashboard, lotto backtest or data portfolio piece.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#141414;--mut:#5f6673;--line:#e7e9f0;--blue:#1c48b0;--gold:#f6b40e;--red:#e2142d;--pb:#e6edff;--pbd:#c9d7fa;--py:#fff3cc;--pr:#ffe1e5;--soft:#cbd4ea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+svg text{font-family:Rubik,system-ui,sans-serif}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin-right:auto}
+.brand svg{width:34px;height:34px;flex:none}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:var(--pb)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1{font:800 clamp(36px,5vw,52px)/1.05 Rubik,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+h2{font:800 clamp(28px,3.6vw,40px)/1.1 Rubik,sans-serif;margin:0 0 6px}
+h3{font:700 18px/1.25 Rubik,sans-serif;margin:10px 0 8px}
+p{margin:0}
+.sub{color:var(--mut);font-size:16px;margin-bottom:28px}
+.cap{color:var(--mut);font-size:14px}
+
+/* hero */
+.hero{background:var(--pb);position:relative;padding-bottom:130px;overflow:hidden}
+.heroin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;position:relative;z-index:1}
+.nope{font:800 clamp(64px,10vw,116px)/1 Rubik,sans-serif;color:var(--red);margin:6px 0 22px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:520px}
+.figs div{background:#fff;border-radius:18px;padding:14px 12px}
+.figs b{display:block;font:800 clamp(26px,3.4vw,36px)/1 Rubik,sans-serif;color:var(--blue)}
+.figs .r b{color:var(--red)}
+.figs span{font-size:14px;color:var(--mut)}
+.hpic svg{width:100%;height:auto;display:block}
+.hpic .cap{text-align:center;margin-top:-6px}
+.sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px;display:block}
+.indep{font-size:14px;color:var(--mut);margin-top:18px}
+
+/* data story */
+.tl{display:flex;height:46px;border-radius:999px;overflow:hidden;position:relative}
+.tl i{display:block;height:100%}
+.tl s{position:absolute;top:-4px;bottom:-4px;width:6px;margin-left:-3px;background:var(--red);border-radius:3px;border:2px solid #fff}
+.tlab{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-top:8px;position:relative;height:22px}
+.tlab span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tlab span:first-child{transform:none}.tlab span:last-child{transform:translateX(-100%)}
+.tkeys{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 34px;font-size:15px}
+.tkeys span{display:flex;align-items:center;gap:8px}
+.tkeys i{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none}
+.fix{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+.panel{border-radius:24px;padding:22px}
+.ba{display:grid;gap:10px}
+.ba .lbl{font-size:14px;color:var(--mut);margin-bottom:4px}
+.brow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.bb{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;background:#fff;border:3px solid var(--blue);flex:none}
+.bb.x{border:3px dashed var(--red);color:var(--red);background:transparent}
+.bb.g{border-color:var(--gold)}
+.bb.plus{border:0;background:none;width:auto;color:var(--mut)}
+.arrow{font-size:14px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.arrow svg{width:22px;height:22px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chip{border-radius:18px;padding:14px 16px;background:#fff}
+.chip b{display:block;font:800 32px/1 Rubik,sans-serif;color:var(--blue);margin-bottom:4px}
+.chip.r b{color:var(--red)}.chip.g b{color:#c48a00}
+.chip span{font-size:14px;color:var(--mut)}
+
+/* race */
+.race{background:var(--py)}
+.rows{background:#fff;border-radius:24px;padding:18px 22px 10px}
+.row{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) 56px;gap:14px;align-items:center;min-height:42px}
+.row .nm{font-size:15px}
+.row .val{font-size:15px;font-variant-numeric:tabular-nums;text-align:right;color:var(--mut)}
+.row.base .nm,.row.base .val{color:var(--red);font-weight:700}
+.trk{position:relative;height:24px}
+.trk i{position:absolute;top:0;bottom:0;background:var(--pbd);border-radius:999px}
+.trk s{position:absolute;top:-3px;bottom:-3px;border-left:2px dashed var(--ink);opacity:.55}
+.trk b{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.row.base .trk b{background:var(--red)}
+.row.ax{min-height:28px}
+.row.ax .trk{height:20px}
+.row.ax .trk span{position:absolute;transform:translateX(-50%);font-size:13px;color:var(--mut);white-space:nowrap}
+.row.hd .trk span{position:absolute;transform:translateX(-50%);font-size:13px;color:var(--blue);font-weight:500;white-space:nowrap}
+
+/* strategies */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.card{border-radius:24px;padding:18px 18px 16px;display:flex;flex-direction:column}
+.card svg{width:100%;height:auto;display:block;background:#fff;border-radius:16px;padding:8px}
+.card p{font-size:15px;margin-bottom:4px}
+.card p b{font-weight:700}
+.card .res{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:12px}
+.card .res .trk{flex:1;height:12px}
+.card .res .trk b{width:14px;height:14px;margin:-7px 0 0 -7px;border-width:2px}
+.card .res span{font-size:14px;font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.c0{background:var(--pb)}.c1{background:var(--py)}.c2{background:var(--pr)}
+
+/* randomness */
+.rand{background:var(--pb)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.rgrid .panel{background:#fff}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--py);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:500;margin-bottom:12px}
+.pill svg{width:16px;height:16px}
+.balls{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.balls div{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;background:#fff;border:2px solid var(--line)}
+.balls .h2{background:var(--gold);border-color:var(--gold)}
+.balls .h1{background:var(--py);border-color:#f8dc84}
+.balls .c2{background:#9fb6f0;border-color:#9fb6f0}
+.balls .c1{background:var(--pb);border-color:var(--pbd)}
+.rgrid svg{width:100%;height:auto;display:block}
+.axl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+
+/* odds */
+.odds{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.odds .cap,.odds .sub{color:#d4def8}
+.ogrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1fr);gap:28px;align-items:end;position:relative;z-index:1}
+.big{font:800 clamp(36px,4.6vw,60px)/1.02 Rubik,sans-serif;margin:6px 0 10px}
+.big small{display:block;font-size:.4em;font-weight:500;color:var(--gold);margin-bottom:6px}
+.yrs{display:flex;align-items:baseline;gap:10px;margin-top:22px}
+.yrs b{font:800 36px/1 Rubik,sans-serif;color:var(--gold)}
+.tower svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.money div{margin-bottom:16px}
+.money .bar{height:34px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden}
+.money .bar i{display:block;height:100%;border-radius:999px}
+.money .lab{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.money .lab b{font-size:20px}
+
+footer{padding:26px max(5vw,16px);font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:inherit}
+
+@media(max-width:860px){.heroin,.fix,.ogrid{grid-template-columns:minmax(0,1fr)}.ogrid{align-items:start}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,38%) minmax(0,1fr) 48px;gap:8px}.row .nm{font-size:14px}.rows{padding:14px 12px 8px}.bb{width:34px;height:34px;font-size:14px}.chips{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gb" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#5f86e6"/><stop offset=".55" stop-color="#1c48b0"/><stop offset="1" stop-color="#11307a"/></radialGradient>
+<radialGradient id="gg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffe07a"/><stop offset=".55" stop-color="#f6b40e"/><stop offset="1" stop-color="#c98700"/></radialGradient>
+<radialGradient id="gr" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ff6a7c"/><stop offset=".55" stop-color="#e2142d"/><stop offset="1" stop-color="#a30a1e"/></radialGradient>
+</defs></svg>
+
+<header><div class="top">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="url(#gg)"/><circle cx="20" cy="20" r="13" fill="#fff"/><circle cx="20" cy="20" r="13" fill="none" stroke="#1c48b0" stroke-width="2.5"/><text x="20" y="20" dy=".36em" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1c48b0">6/49</text><ellipse cx="11" cy="9" rx="4" ry="2" fill="#fff" opacity=".6" transform="rotate(-35 11 9)"/></svg>6/49 by the numbers</div>
+  <nav class="scroll" aria-label="Sections"><a href="#data">Data</a><a href="#race">Results</a><a href="#strategies">Strategies</a><a href="#random">Randomness</a><a href="#odds">Odds</a></nav>
+</div></header>
+
+<main>
+<section class="band hero">
+  <div class="in heroin">
+    <div>
+      <h1>Can math beat Lotto 6/49?</h1>
+      <p class="nope">Nope.</p>
+      <div class="figs">
+        <div><b>4,480</b><span>draws</span></div>
+        <div><b>44</b><span>years</span></div>
+        <div><b>12</b><span>strategies</span></div>
+        <div class="r"><b>0</b><span>beat luck</span></div>
+      </div>
+      <p class="indep">An independent analysis. Not affiliated with any lottery.</p>
+    </div>
+    <div class="hpic"><svg id="hero" viewBox="0 0 520 360" role="img" aria-label="Six glossy lotto balls showing the six most-drawn numbers: 45, 34, 31, 40, 46 and 20"></svg><p class="cap">The six most-drawn numbers since 1982</p></div>
+  </div>
+  <svg class="sky" id="sky" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</section>
+
+<section class="band" id="data"><div class="in">
+  <h2>44 years of draws, rebuilt</h2>
+  <p class="sub">Every Wednesday and Saturday draw, June 1982 to December 2026.</p>
+  <div class="tl" id="tl"></div>
+  <div class="tlab" id="tlab"></div>
+  <div class="tkeys">
+    <span><i style="background:var(--blue)"></i>Official BCLC export · 3,591 draws</span>
+    <span><i style="background:var(--gold)"></i>Project file · 886 draws</span>
+    <span><i style="background:var(--red)"></i>Repaired from public results · 3</span>
+  </div>
+  <div class="fix">
+    <div class="panel c2 ba">
+      <h3 style="margin-top:0">Cleaning a broken row</h3>
+      <div><p class="lbl">Before · Oct 29, 1983, numbers slid out of place</p>
+        <div class="brow"><span class="bb">1</span><span class="bb x">?</span><span class="bb">5</span><span class="bb x">?</span><span class="bb">7</span><span class="bb">8</span><span class="bb plus">+</span><span class="bb g">11</span></div></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v15m0 0-6-6m6 6 6-6" fill="none" stroke="#e2142d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>matched to the official record</div>
+      <div><p class="lbl">After</p>
+        <div class="brow"><span class="bb">1</span><span class="bb">5</span><span class="bb">7</span><span class="bb">8</span><span class="bb">11</span><span class="bb">13</span><span class="bb plus">+</span><span class="bb g">3</span></div></div>
+    </div>
+    <div class="panel c0 chips">
+      <div class="chip r"><b>9</b><span>shifted rows found</span></div>
+      <div class="chip"><b>1</b><span>missing draw restored</span></div>
+      <div class="chip g"><b>74</b><span>special draws set aside</span></div>
+      <div class="chip"><b>0</b><span>gaps left</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band race" id="race"><div class="in">
+  <h2>12 strategies vs. pure luck</h2>
+  <p class="sub">Average numbers matched per ticket · one ticket a draw · 3,480 draws, 1993 to 2026</p>
+  <div class="rows" id="rows"></div>
+</div></section>
+
+<section class="band" id="strategies"><div class="in">
+  <h2>The 12 strategies</h2>
+  <p class="sub">Each one only saw the draws before the one it picked for.</p>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<section class="band rand" id="random"><div class="in">
+  <h2>Are the draws random? Yes.</h2>
+  <p class="sub">All 4,480 draws against what chance predicts.</p>
+  <div class="rgrid">
+    <div class="panel"><span class="pill" id="pill1"></span><h3 style="margin-top:0">How often each number came up</h3><div class="balls" id="balls"></div><p class="cap" style="margin-top:10px">Gold: drawn more. Blue: drawn less. About 549 each is expected.</p></div>
+    <div class="panel"><span class="pill" id="pill2"></span><h3 style="margin-top:0">Draws until a number returns</h3><svg id="gaps" viewBox="0 0 400 180" aria-label="Bars of observed waits against a red curve of expected waits"></svg><div class="axl"><span>1 draw</span><span>20</span><span>41+</span></div></div>
+    <div class="panel"><span class="pill" id="pill3"></span><h3 style="margin-top:0">Sum of the six numbers</h3><svg id="sums" viewBox="0 0 400 180" aria-label="Bars of observed sums against a red curve of expected sums"></svg><div class="axl"><span>21</span><span>150</span><span>270</span></div></div>
+  </div>
+</div></section>
+
+<section class="band odds" id="odds"><div class="in ogrid">
+  <div>
+    <h2>The odds never move</h2>
+    <p class="big"><small>Jackpot, any ticket, any pick</small>1 in<br>13,983,816</p>
+    <div class="yrs"><b>≈134,000</b><span>years per jackpot, at 2 tickets a week</span></div>
+  </div>
+  <div class="tower"><svg id="tower" viewBox="0 0 220 270" role="img" aria-label="A stack of one of every possible ticket, about 1.1 km tall, beside the 553 m CN Tower"></svg><p class="cap" style="text-align:center">One of every ticket, stacked: about 2 CN Towers</p></div>
+  <div class="money" id="money"></div>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <span>Independent analysis. Not affiliated with or endorsed by Lotto 6/49, OLG, BCLC or any lottery. Made in Toronto.</span>
+  <span>Data: <a href="https://raw.githubusercontent.com/Benazir023/Logic_for_mobile_app_for_lottery_addiction/main/649.csv">BCLC export 1982–2018</a> · <a href="https://en.wikipedia.org/wiki/Lotto_6/49">odds and prizes</a></span>
+</div></footer>
+
+<script>
+{
+const D={
+ freq:[511,529,555,559,524,522,564,540,571,550,526,539,527,497,535,526,538,522,540,572,559,543,571,528,528,542,569,522,537,537,587,538,544,592,543,558,555,570,540,581,567,552,572,550,604,577,559,547,561],
+ E:548.57,
+ gap:[12,13,3,5,20,4,24,0,8,11,10,0,28,31,2,2,1,0,8,0,7,8,2,4,4,3,6,11,2,1,14,1,6,13,7,6,5,2,3,13,1,11,0,5,2,4,12,0,11],
+ gh:{obs:[3290,2936,2565,2198,1910,1735,1464,1333,1157,1015,859,771,701,603,510,439,399,361,303,269,254,213,223,172,153,120,108,107,74,63,66,53,46,44,31,45,22,21,36,23,139],
+     exp:[3285.4,2883.1,2530.1,2220.3,1948.4,1709.8,1500.5,1316.7,1155.5,1014.0,889.8,780.9,685.3,601.4,527.7,463.1,406.4,356.6,313.0,274.6,241.0,211.5,185.6,162.9,142.9,125.4,110.1,96.6,84.8,74.4,65.3,57.3,50.3,44.1,38.7,34.0,29.8,26.2,23.0,20.1,144.4]},
+ sum:{edges:[21,31,41,51,61,71,81,91,101,111,121,131,141,151,161,171,181,191,201,211,221,231,241,251,261,271],
+      obs:[0,0,1,6,13,43,73,166,200,254,411,466,540,543,475,425,329,226,157,78,46,20,6,1,1],
+      exp:[0.0,0.3,2.0,7.0,18.6,43.6,85.0,146.5,225.4,320.6,411.3,484.0,532.8,518.9,477.6,400.4,310.7,217.0,135.6,77.6,39.3,17.1,6.0,1.8,0.3]},
+ lo:0.7092,hi:0.7598,mu:0.7347,
+ res:{"Random pick (baseline)":[0.7647,2197],"Hot: most drawn ever":[0.7454,2100],"Hot: most drawn in last 50":[0.7537,2224],"Cold: least drawn ever":[0.7434,2073],"Overdue: longest current gap":[0.7172,1999],"Repeat last draw":[0.7503,2248],"Strongest pairs":[0.7351,2021],"Same weekday & month hot":[0.7408,2186],"High-number tilt":[0.7374,1956],"Typical-shape random":[0.7563,2117],"Keep it random: frequency":[0.7434,2073],"Keep it random: full":[0.7506,2122]},
+ cost:10440,tilt:[152.3,151.1,150.2]
+};
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString('en-CA');
+const ball=(x,y,r,c,n)=>`<g><ellipse cx="${x}" cy="${y+r*.98}" rx="${r*.8}" ry="${r*.15}" fill="#1c48b0" opacity=".14"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#g${c})"/><circle cx="${x}" cy="${y}" r="${r*.52}" fill="#fff"/>${n===''?'':`<text x="${x}" y="${y}" dy=".36em" text-anchor="middle" font-size="${(r*.5).toFixed(1)}" font-weight="700" fill="#141414">${n}</text>`}<ellipse cx="${x-r*.42}" cy="${y-r*.5}" rx="${r*.24}" ry="${r*.11}" fill="#fff" opacity=".55" transform="rotate(-35 ${x-r*.42} ${y-r*.5})"/></g>`;
+const spark=(x,y,s,c)=>`<path d="M${x} ${y-s}Q${x} ${y} ${x+s} ${y}Q${x} ${y} ${x} ${y+s}Q${x} ${y} ${x-s} ${y}Q${x} ${y} ${x} ${y-s}Z" fill="${c}"/>`;
+
+/* hero */
+const hb=[[240,110,70,'g',34],[370,160,64,'r',31],[110,150,62,'b',45],[290,252,56,'b',46],[160,270,50,'g',40],[412,282,44,'r',20]];
+$('hero').innerHTML=[spark(60,50,12,'#f6b40e'),spark(470,60,9,'#e2142d'),spark(470,210,7,'#1c48b0'),spark(40,300,8,'#e2142d'),
+ '<circle cx="350" cy="40" r="7" fill="#f6b40e" opacity=".7"/><circle cx="30" cy="200" r="5" fill="#1c48b0" opacity=".5"/><circle cx="500" cy="330" r="6" fill="#f6b40e" opacity=".6"/><circle cx="225" cy="345" r="4" fill="#e2142d" opacity=".6"/>',
+ ...hb.sort((a,b)=>a[1]-b[1]).map(b=>ball(...b))].join('');
+
+/* skyline with CN Tower */
+let sk='';const bl=[[0,60,40],[45,40,62],[90,70,48],[165,36,78],[205,58,56],[268,44,88],[316,80,52],[400,48,70],[452,38,96],[494,70,64],[568,52,80],[624,40,104],[668,66,58],[738,46,84],[788,60,66],[852,42,52],[1072,44,58],[1120,80,72]];
+bl.forEach(([x,w,h])=>sk+=`<rect x="${x}" y="${120-h}" width="${w}" height="${h}" fill="#d3dffb"/>`);
+sk+=`<path d="M960 120A52 36 0 0 1 1064 120Z" fill="#c6d5fa"/>`;
+sk+=`<path d="M919 120L941 120L933 26L927 26Z" fill="#b9cbf6"/><ellipse cx="930" cy="46" rx="14" ry="6" fill="#b9cbf6"/><ellipse cx="930" cy="26" rx="5" ry="3" fill="#b9cbf6"/><rect x="929" y="0" width="2" height="26" fill="#b9cbf6"/>`;
+$('sky').innerHTML=sk;
+
+/* timeline */
+const N=4480,pc=i=>(i/N*100).toFixed(2);
+$('tl').innerHTML=`<i style="width:${pc(3591)}%;background:var(--blue)"></i><i style="flex:1;background:var(--gold)"></i>`+[3696,3722,4130].map(i=>`<s style="left:${pc(i)}%" title="repaired draw"></s>`).join('');
+$('tlab').innerHTML=`<span style="left:0">1982</span><span style="left:${pc(170)}%">1985, two draws a week</span><span style="left:${pc(3591)}%">2018</span><span style="left:100%">2026</span>`;
+
+/* race */
+const sc0=.70,sc1=.78,P=v=>((v-sc0)/(sc1-sc0)*100).toFixed(1),W=v=>(P(D.hi)-P(D.lo)).toFixed(1);
+const short={"Random pick (baseline)":"Random pick","Hot: most drawn ever":"Hot, all-time","Hot: most drawn in last 50":"Hot, last 50 draws","Cold: least drawn ever":"Cold","Overdue: longest current gap":"Overdue","Repeat last draw":"Repeat last draw","Strongest pairs":"Strongest pairs","Same weekday & month hot":"Weekday + month","High-number tilt":"High-number tilt","Typical-shape random":"Typical shape","Keep it random: frequency":"Keep it random: even counts","Keep it random: full":"Keep it random: full"};
+const trk=v=>`<div class="trk"><i style="left:${P(D.lo)}%;width:${W()}%"></i><s style="left:${P(D.mu)}%"></s><b style="left:${P(v)}%"></b></div>`;
+const order=Object.entries(D.res).sort((a,b)=>b[1][0]-a[1][0]);
+$('rows').innerHTML=`<div class="row hd"><span></span><div class="trk" style="height:20px"><span style="left:${((+P(D.lo)+ +P(D.hi))/2).toFixed(1)}%">luck zone</span></div><span></span></div>`+
+ order.map(([m,[v]])=>`<div class="row${m.startsWith('Random')?' base':''}"><span class="nm">${short[m]}</span>${trk(v)}<span class="val">${v.toFixed(3)}</span></div>`).join('')+
+ `<div class="row ax"><span class="cap">Dashed line: 0.735 expected</span><div class="trk">${[.70,.72,.74,.76,.78].map(t=>`<span style="left:${P(t)}%">${t.toFixed(2)}</span>`).join('')}</div><span></span></div>`;
+
+/* mini visuals, drawn in a 220 x 96 box */
+const MW=220,MH=96,soft='#cbd4ea';
+const top6=(a,desc)=>new Set(a.map((v,i)=>[v,i]).sort((x,y)=>desc?y[0]-x[0]:x[0]-y[0]).slice(0,6).map(x=>x[1]));
+const yv=(v,lo,hi)=>MH-Math.max(2,(v-lo)/(hi-lo)*(MH-14));
+const bars=(vals,hi,col,lo,top)=>{const bw=MW/vals.length;return vals.map((v,i)=>{const y=yv(v,lo,top);return `<rect x="${(i*bw+.4).toFixed(1)}" y="${y.toFixed(1)}" width="${(bw-.8).toFixed(1)}" height="${(MH-y).toFixed(1)}" rx="1" fill="${hi.has(i)?col:soft}"/>`}).join('')};
+const hot=top6(D.freq,1),cold=top6(D.freq,0),gapTop=top6(D.gap,1);
+const sumHi=new Set(D.sum.edges.slice(0,-1).map((e,i)=>e>=121&&e<=171?i:-1).filter(i=>i>=0));
+const t=(x,y,s,a='middle',w=500,f='#5f6673')=>`<text x="${x}" y="${y}" font-size="12.5" text-anchor="${a}" font-weight="${w}" fill="${f}">${s}</text>`;
+const V={
+ rand:()=>[22,58,94,130,166,202].map((x,i)=>ball(x,[34,62,40,66,30,58][i],14,'bgr'[i%3],'')).join(''),
+ hot:()=>bars(D.freq,hot,'#f6b40e',480,610),
+ recent:()=>{let g='';for(let i=0;i<64;i++){const on=i>=34;g+=`<rect x="${(i*3.44).toFixed(1)}" y="${on?44:58}" width="2.2" height="${on?44:30}" rx="1" fill="${on?'#f6b40e':soft}"/>`}return g+`<path d="M117 36V30H219V36" fill="none" stroke="#141414" stroke-width="1.5"/>`+t(168,22,'last 50 draws')},
+ cold:()=>bars(D.freq,cold,'#1c48b0',480,610),
+ gap:()=>bars(D.gap,gapTop,'#e2142d',0,32)+t(4,12,'draws since last seen','start'),
+ rep:()=>{const n=[3,11,12,14,41,43];return n.map((v,i)=>ball(24+i*30,22,11,'bgr'[i%3],'')).join('')+n.map((v,i)=>ball(24+i*30,72,11,'bgr'[i%3],'')).join('')+`<path d="M206 22C222 30 222 64 206 72" fill="none" stroke="#e2142d" stroke-width="2"/><path d="M202 66L206 72L212 68" fill="none" stroke="#e2142d" stroke-width="2"/>`},
+ pair:()=>{const o=[[22,20],[28,84],[196,16],[204,82],[110,90]];return o.map(([x,y])=>`<line x1="${x}" y1="${y}" x2="${x<110?72:148}" y2="50" stroke="${soft}" stroke-width="2"/><circle cx="${x}" cy="${y}" r="7" fill="${soft}"/>`).join('')+`<line x1="72" y1="50" x2="148" y2="50" stroke="#e2142d" stroke-width="5"/>`+ball(72,50,21,'b',38)+ball(148,50,21,'g',45)+t(110,30,'83×','middle',700,'#e2142d')},
+ cal:()=>{let g='';'SMTWTFS'.split('').forEach((d,i)=>g+=t(20+i*30,11,d,'middle',i===3||i===6?700:500));for(let r=0;r<4;r++)for(let c=0;c<7;c++)g+=`<rect x="${9+c*30}" y="${18+r*19}" width="22" height="15" rx="4" fill="${c===3?'#1c48b0':c===6?'#f6b40e':'#e7ebf5'}"/>`;return g},
+ tilt:()=>{const lab=['’82–’04','’05–’26','’22–’26'],y=v=>80-(v-148)/5*60;let g=`<line x1="10" x2="214" y1="${y(150)}" y2="${y(150)}" stroke="#141414" stroke-dasharray="4 3" opacity=".6"/>`;D.tilt.forEach((v,i)=>{const x=22+i*66;g+=`<rect x="${x}" y="${y(v).toFixed(1)}" width="46" height="${(80-y(v)).toFixed(1)}" rx="6" fill="${i?'#1c48b0':'#e2142d'}"/>`+t(x+23,y(v)-4,v,'middle',700,'#141414')+t(x+23,94,lab[i])});return g+t(216,y(150)-4,'150','end')},
+ shape:()=>bars(D.sum.obs,sumHi,'#f6b40e',0,560)+t(110,12,'sum 120 to 180'),
+ even:()=>{const lo=480,hi=610,bw=MW/49;let g=bars(D.freq,cold,'#1c48b0',lo,hi);const yE=yv(D.E,lo,hi);[...cold].forEach(i=>{const y=yv(D.freq[i],lo,hi);g+=`<rect x="${(i*bw+.4).toFixed(1)}" y="${yE.toFixed(1)}" width="${(bw-.8).toFixed(1)}" height="${(y-yE).toFixed(1)}" fill="#f6b40e"/>`});return g+`<line x1="0" x2="220" y1="${yE.toFixed(1)}" y2="${yE.toFixed(1)}" stroke="#141414" stroke-dasharray="4 3" opacity=".6"/>`},
+ full:()=>['counts','last 100','repeats','sum','odd/even'].map((l,i)=>{const y=12+i*18;return t(0,y+4,l,'start')+`<rect x="80" y="${y-3}" width="136" height="6" rx="3" fill="#e7ebf5"/><circle cx="148" cy="${y}" r="6" fill="${'gbr'[i%3]==='g'?'#f6b40e':'gbr'[i%3]==='b'?'#1c48b0':'#e2142d'}"/>`}).join('')
+};
+const S=[
+ ['Random pick (baseline)','rand','Any six numbers.','It’s the yardstick, and its lucky run topped the chart.'],
+ ['Hot: most drawn ever','hot','The six most-drawn numbers so far.','Balls have no memory.'],
+ ['Hot: most drawn in last 50','recent','The six most-drawn in the last 50 draws.','Streaks are noise.'],
+ ['Cold: least drawn ever','cold','The six least-drawn numbers.','No number is ever “due”.'],
+ ['Overdue: longest current gap','gap','The six numbers missing the longest.','Waits are memoryless. It finished last.'],
+ ['Repeat last draw','rep','Play the last result again.','Every draw starts fresh.'],
+ ['Strongest pairs','pair','The pair drawn together most, plus its partners.','The top pair turns up exactly as often as luck predicts.'],
+ ['Same weekday & month hot','cal','Hot numbers for this weekday and month.','The calendar changes nothing.'],
+ ['High-number tilt','tilt','Lean toward high numbers.','A tiny early tilt that faded after 2005.'],
+ ['Typical-shape random','shape','Random, but sum 120 to 180 and 2 to 4 odd.','Typical-looking isn’t likelier.'],
+ ['Keep it random: frequency','even','Pick what evens out all 49 counts.','That’s just the six coldest numbers.'],
+ ['Keep it random: full','full','The best of 3,000 tickets on five randomness checks.','The next draw ignores history.']];
+$('cards').innerHTML=S.map(([m,v,how,why],i)=>{const r=D.res[m][0];return `<article class="card c${i%3}"><svg viewBox="-4 -4 228 104" aria-hidden="true">${V[v]()}</svg><h3>${short[m]}</h3><p><b>How:</b> ${how}</p><p><b>Why not:</b> ${why}</p><div class="res">${trk(r).replace('class="trk"','class="trk" title="dot: this strategy · shaded: luck zone"')}<span>${r.toFixed(3)}</span></div></article>`}).join('');
+
+/* randomness */
+const chk='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#1c48b0"/><path d="M4.5 8.2 7 10.5l4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$('pill1').innerHTML=chk+'Spread is normal luck';
+$('pill2').innerHTML=chk+'No memory';
+$('pill3').innerHTML=chk+'Close to chance';
+$('balls').innerHTML=D.freq.map((f,i)=>{const d=(f-D.E)/D.E,c=d>=.04?'h2':d>=.015?'h1':d<=-.04?'c2':d<=-.015?'c1':'';return `<div class="${c}" title="${i+1}: drawn ${f} times">${i+1}</div>`}).join('');
+const hist=(id,obs,exp)=>{const n=obs.length,bw=400/n,mx=Math.max(...obs,...exp)*1.05,y=v=>176-v/mx*170;
+ $(id).innerHTML=obs.map((v,i)=>`<rect x="${(i*bw+.8).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw-1.6).toFixed(1)}" height="${(176-y(v)).toFixed(1)}" rx="2" fill="#c9d7fa"/>`).join('')+
+ `<path d="M${exp.map((v,i)=>`${(i*bw+bw/2).toFixed(1)},${y(v).toFixed(1)}`).join('L')}" fill="none" stroke="#e2142d" stroke-width="3" stroke-linejoin="round"/>`};
+hist('gaps',D.gh.obs,D.gh.exp);hist('sums',D.sum.obs,D.sum.exp);
+
+/* odds: tower vs ticket stack */
+const g0=258,th=118,sh=th*13983816*0.00008/553.3;
+let tw=`<rect x="0" y="${g0}" width="220" height="2" fill="#ffffff" opacity=".5"/>`;
+tw+=`<rect x="30" y="${(g0-sh).toFixed(1)}" width="56" height="${sh.toFixed(1)}" rx="3" fill="#fff"/>`;
+for(let y=g0-8;y>g0-sh+2;y-=9)tw+=`<line x1="30" x2="86" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#f6b40e" stroke-width="1.5"/>`;
+const ty=g0-th;tw+=`<path d="M147 ${g0}L169 ${g0}L161 ${ty+22}L155 ${ty+22}Z" fill="#fff"/><ellipse cx="158" cy="${g0-th*.63}" rx="15" ry="6" fill="#fff"/><ellipse cx="158" cy="${ty+22}" rx="6" ry="3.5" fill="#fff"/><rect x="157" y="${ty}" width="2" height="22" fill="#fff"/>`;
+tw+=`<text x="58" y="${(g0-sh-6).toFixed(1)}" font-size="14" font-weight="700" text-anchor="middle" fill="#f6b40e">≈1.1 km</text><text x="158" y="${ty-8}" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">553 m</text>`;
+$('tower').innerHTML=tw;
+
+const back=Math.round(Object.values(D.res).reduce((s,r)=>s+r[1],0)/12);
+$('money').innerHTML=`<p class="cap" style="margin-bottom:14px">One $3 ticket every draw, 1993 to 2026</p>
+<div><div class="lab"><span>Spent</span><b>$${fmt(D.cost)}</b></div><div class="bar"><i style="width:100%;background:#fff"></i></div></div>
+<div><div class="lab"><span>Won back, on average</span><b style="color:var(--gold)">$${fmt(back)}</b></div><div class="bar"><i style="width:${(back/D.cost*100).toFixed(1)}%;background:var(--gold)"></i></div></div>
+<p class="cap">Fixed prizes only, averaged over the 12 strategies.</p>`;
+}
+</script>
+</body>
+</html>
